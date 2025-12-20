@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextWear - Modern Style for the New Generation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#home" class="logo">Next<span>Wear</span></a>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#shop">Boutique</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#account">Compte</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <div class="search-container">
+                    <a href="#" id="search-toggle"><i class="fas fa-search"></i></a>
+                    <div class="search-box">
+                        <input type="text" placeholder="Rechercher un produit...">
+                    </div>
+                </div>
+                <a href="#account"><i class="fas fa-user"></i></a>
+                <a href="#" id="cart-toggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Votre Panier</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- Les articles du panier seront ajoutés ici dynamiquement -->
+        </div>
+        <div class="cart-total">
+            Total: <span id="cart-total-price">0,00€</span>
+        </div>
+        <button class="checkout-btn">Passer la commande</button>
+    </div>
+    <div class="overlay"></div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal">
+        <div class="payment-header">
+            <h3>Paiement</h3>
+            <button class="close-payment">&times;</button>
+        </div>
+        <div class="payment-options">
+            <div class="payment-option" data-method="card">
+                <input type="radio" name="payment-method" id="card-payment">
+                <i class="far fa-credit-card"></i>
+                <label for="card-payment">Carte bancaire</label>
+            </div>
+            <div class="payment-option" data-method="paypal">
+                <input type="radio" name="payment-method" id="paypal-payment">
+                <i class="fab fa-paypal"></i>
+                <label for="paypal-payment">PayPal</label>
+            </div>
+            <div class="payment-option" data-method="apple">
+                <input type="radio" name="payment-method" id="apple-payment">
+                <i class="fab fa-apple"></i>
+                <label for="apple-payment">Apple Pay</label>
+            </div>
+        </div>
+        <div class="card-details">
+            <div class="form-group">
+                <label for="card-number">Numéro de carte</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+            <div class="card-row">
+                <div class="form-group">
+                    <label for="card-expiry">Date d'expiration</label>
+                    <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5">
+                </div>
+                <div class="form-group">
+                    <label for="card-cvc">CVC</label>
+                    <input type="text" id="card-cvc" placeholder="123" maxlength="3">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="card-name">Nom sur la carte</label>
+                <input type="text" id="card-name" placeholder="Votre nom">
+            </div>
+        </div>
+        <button class="confirm-payment">Payer maintenant</button>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Commande confirmée !</h3>
+        <p>Votre commande a été passée avec succès.</p>
+        <p>Un email de confirmation vous a été envoyé.</p>
+        <button class="btn btn-primary" id="close-success" style="margin-top: 20px;">Fermer</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Exprime ton style. Vis la tendance.</h1>
+            <p>NextWear, c'est plus qu'une marque — c'est ton style, ton mood, ton énergie.</p>
+            <div class="hero-buttons">
+                <a href="#shop" class="btn btn-primary">Découvrir la collection</a>
+                <a href="#account" class="btn btn-secondary">S'inscrire / Se connecter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="shop">
+        <h2 class="section-title">Nos Collections</h2>
+        <div class="categories">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1593030103066-0093718efeb9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" alt="Hommes">
+                <div class="category-content">
+                    <h3>Hommes 👕</h3>
+                    <p>Découvre notre collection masculine tendance et confortable.</p>
+                    <a href="#featured-products" class="see-more">Voir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1176&q=80" alt="Femmes">
+                <div class="category-content">
+                    <h3>Femmes 👗</h3>
+                    <p>Explore notre collection féminine audacieuse et moderne.</p>
+                    <a href="#featured-products" class="see-more">Voir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Nouveautés">
+                <div class="category-content">
+                    <h3>Nouveautés 🆕</h3>
+                    <p>Les dernières tendances qui viennent de débarquer.</p>
+                    <a href="#featured-products" class="see-more">Voir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Promotions">
+                <div class="category-content">
+                    <h3>Promotions 💸</h3>
+                    <p>Des réductions incroyables sur nos meilleurs produits.</p>
+                    <a href="#featured-products" class="see-more">Voir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products" id="featured-products">
+        <h2 class="section-title">Produits Populaires</h2>
+        <div class="products">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" alt="T-shirt NextWear">
+                    <span class="product-badge">Nouveau</span>
+                </div>
+                <div class="product-content">
+                    <h3>T-shirt Urban Style</h3>
+                    <div class="product-price">
+                        <span class="current-price">29,99€</span>
+                        <span class="original-price">39,99€</span>
+                    </div>
+                    <button class="add-to-cart" data-id="1" data-name="T-shirt Urban Style" data-price="29.99" data-image="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80">Ajouter au panier</button>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Jean NextWear">
+                </div>
+                <div class="product-content">
+                    <h3>Jean Slim Fit</h3>
+                    <div class="product-price">
+                        <span class="current-price">59,99€</span>
+                    </div>
+                    <button class="add-to-cart" data-id="2" data-name="Jean Slim Fit" data-price="59.99" data-image="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80">Ajouter au panier</button>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Veste NextWear">
+                    <span class="product-badge">Promo</span>
+                </div>
+                <div class="product-content">
+                    <h3>Veste Denim</h3>
+                    <div class="product-price">
+                        <span class="current-price">79,99€</span>
+                        <span class="original-price">99,99€</span>
+                    </div>
+                    <button class="add-to-cart" data-id="3" data-name="Veste Denim" data-price="79.99" data-image="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80">Ajouter au panier</button>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" alt="Chaussures NextWear">
+                </div>
+                <div class="product-content">
+                    <h3>Baskets Street Style</h3>
+                    <div class="product-price">
+                        <span class="current-price">89,99€</span>
+                    </div>
+                    <button class="add-to-cart" data-id="4" data-name="Baskets Street Style" data-price="89.99" data-image="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="contact-section" id="about">
+        <h2 class="section-title">À propos de NextWear</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Notre Histoire</h3>
+                <p>NextWear est née d'une passion pour la mode urbaine et d'un désir de fournir des vêtements tendance et accessibles à la nouvelle génération.</p>
+                <p>Notre mission est de redéfinir la mode jeune avec audace et confort, en créant des pièces qui reflètent l'énergie et le style de vie dynamique de notre communauté.</p>
+                <p>Rejoignez-nous dans cette aventure et exprimez votre style unique avec NextWear.</p>
+            </div>
+            <div class="contact-info">
+                <h3>Notre Équipe</h3>
+                <p>Une équipe jeune et dynamique passionnée par la mode et déterminée à vous offrir la meilleure expérience shopping.</p>
+                <p>Nous sélectionnons soigneusement chaque produit pour vous garantir qualité, style et confort.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">Contactez-nous</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Nos Coordonnées</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 04 Rue de HAY EL JADID, BENGUERIR</p>
+                <p><i class="fas fa-phone"></i> +212 0608610523</p>
+                <p><i class="fas fa-envelope"></i> yassinebenhajra4@gmail.com</p>
+                <p><i class="fab fa-whatsapp"></i> +212 0608610523</p>
+                
+                <h3 style="margin-top: 30px;">Horaires d'ouverture</h3>
+                <p><i class="fas fa-clock"></i> Lundi à Jeudi: 8h00 - 19h00</p>
+                <p><i class="fas fa-clock"></i> Vendredi: 9h00 - 18h00</p>
+                <p><i class="fas fa-clock"></i> Samedi: 10h00 - 17h00</p>
+                <p><i class="fas fa-clock"></i> Dimanche: Fermé</p>
+            </div>
+            <div class="contact-form">
+                <h3>Envoyez-nous un message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nom complet</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Section -->
+    <section class="contact-section" id="account">
+        <h2 class="section-title">Mon Compte</h2>
+        <div class="contact-container">
+            <div class="contact-form">
+                <h3>Se connecter</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Adresse e-mail</label>
+                        <input type="email" id="loginEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Mot de passe</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Se connecter</button>
+                </form>
+                <p style="margin-top: 15px; text-align: center;">
+                    <a href="#" style="color: var(--accent-blue);">Mot de passe oublié ?</a>
+                </p>
+            </div>
+            <div class="contact-form">
+                <h3>Créer un compte</h3>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Nom complet</label>
+                        <input type="text" id="registerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Adresse e-mail</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Mot de passe</label>
+                        <input type="password" id="registerPassword" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmer le mot de passe</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Créer un compte</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Rejoins la communauté NextWear</h2>
+            <p>Inscris-toi à notre newsletter pour recevoir en avant-première nos nouvelles collections, offres exclusives et conseils style.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Ton adresse e-mail" required>
+                <button type="submit">S'abonner</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>NextWear</h3>
+                <p>Redéfinir la mode jeune avec audace et confort. Notre mission est de t'offrir des vêtements qui expriment ta personnalité.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#shop">Boutique</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#account">Mon compte</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Catégories</h3>
+                <ul>
+                    <li><a href="#shop">Hommes</a></li>
+                    <li><a href="#shop">Femmes</a></li>
+                    <li><a href="#shop">Nouveautés</a></li>
+                    <li><a href="#shop">Promotions</a></li>
+                    <li><a href="#shop">Accessoires</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 04 Rue de HAY EL JADID, BENGUERIR</li>
+                    <li><i class="fas fa-phone"></i> +212 0608610523</li>
+                    <li><i class="fas fa-envelope"></i> yassinebenhajra4@gmail.com</li>
+                    <li><i class="fab fa-whatsapp"></i> WhatsApp: +212 0608610523</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 NextWear - Tous droits réservés. | <a href="#">Mentions légales</a> | <a href="#">CGV</a> | <a href="#">Politique de confidentialité</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
